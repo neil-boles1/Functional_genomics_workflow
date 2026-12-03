@@ -1,23 +1,37 @@
-# Activate pegs
-conda activate pegs
+#!/usr/bin/env bash
 
-# Run pegs at various distances, keeping intersection bed files (-k parameter)
+# Peak-gene enrichment analysis using PEGS
+# Reference genome: GRCh38 (hg38)
+# Run from the repository root.
+# Activate the PEGS Conda environment before execution.
 
+# Stop execution if a command fails
+set -euo pipefail
+
+# Create output directory
+mkdir -p results/enrichment
+
+# Define genomic distances in base pairs
+distances=(
+    150 300 500 700 1000
+    5000 10000 50000 100000
+    200000 500000 1000000
+    1500000 2000000
+)
+
+# Standard PEGS analysis
 pegs hg38 \
-  --peaks ./InputPeaks/*.bed4 \
-  --genes ./Clusters/*.txt \
-  -d 150 300 500 700 1000 5000 10000 50000 100000 200000 500000 1000000 1500000 2000000 \
-  -o ./pegs_output_with_intersections \
-  -k
+    --peaks data/peaks/*.bed4 \
+    --genes data/gene_sets/*.txt \
+    -d "${distances[@]}" \
+    -o results/enrichment/pegs_standard \
+    -k
 
-# w/ tad file 
+# TAD-based PEGS analysis
 pegs hg38 \
-  --peaks ./InputPeaks/*.bed4 \
-  --genes ./Clusters/*.txt \
-  -d 150 300 500 700 1000 5000 10000 50000 100000 200000 500000 1000000 1500000 2000000  \
-  -o ./pegs_output_with_intersections_and_tads \
-  -t ./tad_file/ENCFF164AGX_tads_unique.bed \
-  -k
-
-# pegs help
-pegs --help
+    --peaks data/peaks/*.bed4 \
+    --genes data/gene_sets/*.txt \
+    -d "${distances[@]}" \
+    -o results/enrichment/pegs_tads \
+    -t data/tads/ENCFF164AGX_tads_unique.bed \
+    -k
