@@ -170,3 +170,17 @@ during the research project. Reproduction of the original
 
 analyses requires access to the corresponding input datasets.
 
+
+
+\## Input Data Requirements
+
+
+
+See the \[input data documentation](docs/input\_data.md)
+
+for required file formats, genomic annotations and
+
+directory structure.
+
+
+
