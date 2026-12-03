@@ -19,6 +19,21 @@ diffbind_file <- "sichd3-vs-sicont.diffbind.xls"
 rna_file <- "CHD3_SIRNA__vs__CONTROL_SIRNA.xls"
 
 # ============================================================
+# Validate input files
+# ============================================================
+
+input_files <- c(galaxy_file, diffbind_file, rna_file)
+
+missing_files <- input_files[!file.exists(input_files)]
+
+if (length(missing_files) > 0) {
+  stop(
+    "Missing input files: ",
+    paste(missing_files, collapse = ", ")
+  )
+}
+
+# ============================================================
 # Read Galaxy PEGS output
 # ============================================================
 
