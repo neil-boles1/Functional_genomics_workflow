@@ -1,0 +1,29 @@
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Raw and processed research data
+data/
+results/
+
+# Large sequencing files
+*.bam
+*.bai
+*.sam
+*.fastq
+*.fastq.gz
+*.bigwig
+*.bw
+
+# Temporary files
+*.tmp
+*.log
+
+# Local R package library
+renv/library/
+
+# Operating system files
+.DS_Store
+Thumbs.db
