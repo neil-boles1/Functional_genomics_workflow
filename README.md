@@ -1,186 +1,159 @@
-\# Functional Genomics Workflow
+﻿# Functional Genomics Workflow
 
+Computational analysis of transcriptional regulation in ER-positive breast cancer through the integration of multiple functional genomics datasets.
 
+## Project Overview
 
-\## Project Overview
+This repository contains computational workflows developed during an MSc Bioinformatics and Systems Biology research project at the University of Manchester.
 
+The research investigated the regulatory roles of CHD3 and CHD4, components of the NuRD chromatin remodelling complex, through the integration of chromatin accessibility, transcription factor binding, histone modification and gene expression datasets.
 
+## Functional Genomics Technologies
 
-Computational workflows developed during an MSc Bioinformatics
+| Technology | Application |
 
-and Systems Biology research project at the University of
+| --- | --- |
 
-Manchester, investigating transcriptional regulation in
+| RNA-seq | Differential gene expression |
 
-ER-positive breast cancer.
+| ATAC-seq | Chromatin accessibility |
 
+| ChIP-seq | Protein-DNA interactions |
 
+| H3K27ac ChIP-seq | Identification of active regulatory regions |
 
-The project focuses on the CHD3 and CHD4 components of the
+| KAS-seq | Profiling of transcription-associated single-stranded DNA |
 
-NuRD chromatin remodelling complex through the integration
+## Computational Workflow
 
-of multiple functional genomics datasets.
+### 1. Peak-Gene Enrichment Analysis
 
+- Integration of genomic peak sets and differentially expressed gene sets using PEGS.
 
+- Investigation of peak-gene associations across genomic distances ranging from 150 bp to 2 Mb.
 
-\## Data Types
+- Incorporation of topologically associating domains (TADs) into enrichment analyses.
 
+- Automation of enrichment analyses using Bash.
 
+### 2. Peak-Gene Correlation Analysis
 
-\- RNA-seq
+- Integration of differential peak analysis and RNA-seq results.
 
-\- ATAC-seq
+- Genomic peak annotation using ChIPseeker.
 
-\- ChIP-seq
+- Pearson correlation analysis of peak and gene expression log2 fold changes.
 
-\- H3K27ac ChIP-seq
+- Generation of scatter plots and density visualisations.
 
-\- KAS-seq
+- Parameterised analysis of CHD3, CHD4 and combined CHD3/CHD4 experimental conditions.
 
+### 3. Gene Set Overlap Analysis
 
+- Comparison of ER-associated and CHD-associated gene sets.
 
-\## Computational Workflow
+- Quantification of gene overlaps.
 
+- Statistical assessment using Fisher's exact tests.
 
+### 4. Motif Analysis Preparation
 
-\### 1. Peak-Gene Enrichment Analysis
+- Genomic interval manipulation using GenomicRanges.
 
+- Transcription start site assignment.
 
+- Classification of peak-gene distances.
 
-Integration of genomic peak sets and differentially expressed
+- Preparation of genomic peak sets for downstream motif analysis.
 
-gene sets using PEGS across genomic distances ranging from
+### 5. Data Visualisation
 
-150 bp to 2 Mb, including analyses incorporating topologically
+- Multi-omics peak-gene enrichment heatmaps.
 
-associating domains (TADs).
+- TAD-based enrichment visualisation.
 
+- Peak-gene correlation plots.
 
+- Publication-oriented figure generation.
 
-\### 2. Peak-Gene Correlation Analysis
+- Reusable and parameterised plotting functions.
 
+## Technical Skills and Tools
 
+| Category | Tools and Methods |
 
-Integration of differential peak and gene expression results,
+| --- | --- |
 
-genomic annotation using ChIPseeker, and Pearson correlation
+| Programming | R, Bash |
 
-analysis of log2 fold changes.
+| Bioinformatics | PEGS, DiffBind, Galaxy, ChIPseeker |
 
+| Genomic Analysis | GenomicRanges, genomic interval analysis, genomic annotation |
 
+| Statistical Analysis | Pearson correlation, Fisher's exact test |
 
-\### 3. Gene Set Overlap Analysis
+| Data Manipulation | dplyr, tidyr, stringr |
 
+| Data Visualisation | ggplot2, heatmaps, scatter plots, density plots |
 
+| Computing | Linux, HPC, Conda |
 
-Comparison of ER-associated and CHD-associated gene sets
+| Dependency Management | renv |
 
-using overlap analysis and Fisher's exact tests.
+| Version Control | Git, GitHub |
 
-
-
-\### 4. Motif Analysis Preparation
-
-
-
-Genomic peak annotation, transcription start site assignment
-
-and preparation of peak-gene tables for downstream motif analysis.
-
-
-
-\### 5. Data Visualisation
-
-
-
-Generation of enrichment heatmaps, correlation plots and
-
-publication-oriented figures.
-
-
-
-\## Software and Tools
-
-
-
-\- R
-
-\- Bash
-
-\- PEGS
-
-\- DiffBind
-
-\- Galaxy
-
-\- Conda
-
-\- ChIPseeker
-
-\- GenomicRanges
-
-\- ggplot2
-
-
-
-\## Reference Genome
-
-
-
-GRCh38 (hg38)
-
-
-
-\## Repository Structure
-
-
+## Repository Structure
 
 | Directory | Description |
 
 | --- | --- |
 
-| 01\_pegs\_analysis | Peak-gene enrichment analysis |
+| [01_pegs_analysis](01_pegs_analysis/) | Automated peak-gene enrichment analysis |
 
-| 02\_peak\_gene\_correlation | Peak and gene expression correlations |
+| [02_peak_gene_correlation](02_peak_gene_correlation/) | Parameterised peak-gene correlation workflows |
 
-| 03\_gene\_set\_overlap | Gene overlap and statistical testing |
+| [03_gene_set_overlap](03_gene_set_overlap/) | Gene overlap and statistical analysis |
 
-| 04\_motif\_analysis | Preparation for motif analysis |
+| [04_motif_analysis](04_motif_analysis/) | Genomic peak preparation for motif analysis |
 
-| 05\_visualisation | Heatmaps and other visualisations |
+| [05_visualisation](05_visualisation/) | Enrichment heatmaps and publication-oriented visualisations |
 
-| exploratory | Preliminary analyses |
+| [docs](docs/) | Input data requirements and documentation |
 
+| [exploratory](exploratory/) | Preliminary computational analyses |
 
+| [archive](archive/) | Original research scripts retained for reference |
 
-\## Data Availability
+## Reference Genome
 
+GRCh38 (hg38)
 
+## Code Organisation and Reproducibility
 
-The original research datasets and results are not included
+The original research scripts have been reorganised and refactored to improve readability, modularity and maintainability.
 
-in this repository.
+The repository incorporates:
 
+- Reusable and parameterised R functions.
 
+- Structured input and output directories.
 
-The scripts document the computational approaches developed
+- Relative file paths.
 
-during the research project. Reproduction of the original
+- Input file validation.
 
-analyses requires access to the corresponding input datasets.
+- Automated analysis and visualisation workflows.
 
+- R package dependency management using renv.
 
+- Documented input data requirements.
 
-\## Input Data Requirements
+Further information regarding required file formats and directory structure is available in the [input data documentation](docs/input_data.md).
 
+## Data Availability and Workflow Status
 
+The original research datasets and results are not included in this repository.
 
-See the \[input data documentation](docs/input\_data.md)
-
-for required file formats, genomic annotations and
-
-directory structure.
-
+This repository serves as a portfolio of computational methods developed during the research project. The refactored scripts and software environment have not been fully revalidated against the original research datasets.
 
 
